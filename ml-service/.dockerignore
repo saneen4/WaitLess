@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/yolov8n.pt
+artifacts/models.joblib
+artifacts/metrics.json

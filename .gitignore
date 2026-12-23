@@ -1,0 +1,46 @@
+# Dependencies & virtual environments
+frontend/node_modules/
+ml-service/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Build outputs
+frontend/dist/
+backend/target/
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application-local.properties
+
+# Temp, logs & scratch files
+tmp/
+output/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Large academic report & presentation binaries (keep local)
+*.pdf
+*.pptx
+*.docx
+
+
+# General dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+
+# General build outputs
+target/
+dist/
+build/
+
+# Java compiled files
+*.class

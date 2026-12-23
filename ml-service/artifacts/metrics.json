@@ -1,0 +1,26 @@
+{
+  "datasetSamples": 1800,
+  "trainSamples": 1440,
+  "testSamples": 360,
+  "features": [
+    "category",
+    "queue_size",
+    "staff_capacity",
+    "service_duration_min",
+    "hour_of_day",
+    "day_of_week",
+    "recent_queue_change"
+  ],
+  "bestModel": "Random Forest Regression",
+  "bestModelKey": "random_forest",
+  "linearRegression": {
+    "mae": 21.367,
+    "rmse": 29.417,
+    "r2": 0.7581
+  },
+  "randomForest": {
+    "mae": 6.038,
+    "rmse": 9.628,
+    "r2": 0.9741
+  }
+}

@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: waitless-ml
+    runtime: docker
+    rootDir: ml-service
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: WAITLESS_ENABLE_YOLO
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  - type: web
+    name: waitless-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/auth/csrf
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ML_SERVICE_URL
+        value: https://waitless-ml.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SESSION_COOKIE_SAMESITE
+        value: lax
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: JPA_DDL_AUTO
+        value: update
