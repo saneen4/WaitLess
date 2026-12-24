@@ -1,8 +1,9 @@
+
 {
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://waitless-backend.onrender.com/api/:path*"
+      "destination": "https://waitless-backend-y7m1.onrender.com/api/:path*"
     }
   ]
 }
