@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
 import { DiscoveryMap, LocationPickerMap } from './LeafletMap.jsx';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080').replace(/\/+$/, '');
+const API_BASE = '';
 const API_URL = API_BASE + '/api/services';
 const AUTH_URL = API_BASE + '/api/auth';
 
