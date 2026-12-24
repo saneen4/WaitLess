@@ -80,6 +80,7 @@ public class SecurityConfiguration {
                         .securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/googlea55eccd997851163.html").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/services", "/api/auth/me", "/api/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/logout").authenticated()
