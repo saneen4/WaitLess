@@ -1,5 +1,37 @@
 package com.waitless.backend.controller;
 
+import java.io.IOException;
+import java.time.DayOfWeek;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.TextStyle;
+import java.util.Base64;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
 import com.waitless.backend.model.ClinicDoctor;
 import com.waitless.backend.model.ProviderAccount;
 import com.waitless.backend.model.QueueActivityObservation;
@@ -10,27 +42,6 @@ import com.waitless.backend.model.WaitTimeObservation;
 import com.waitless.backend.repository.ProviderAccountRepository;
 import com.waitless.backend.repository.ServiceListingRepository;
 import com.waitless.backend.service.MlPredictionClient;
-import java.util.List;
-import java.util.Objects;
-import java.time.Duration;
-import java.time.LocalDateTime;
-import java.time.DayOfWeek;
-import java.time.LocalTime;
-import java.time.format.TextStyle;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.io.IOException;
-import java.util.Base64;
-import java.util.Comparator;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.security.core.Authentication;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/services")
@@ -151,7 +162,11 @@ public class ServiceListingController {
             recordQueueActivityObservation(service);
         }
         service.updateTimestamp();
-        return repository.save(service);
+        repository.save(service);
+
+        initializeDetails(List.of(service));
+
+        return service;
     }
 
     @PatchMapping("/{id}/profile")
